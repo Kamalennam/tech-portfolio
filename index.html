@@ -3,64 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f3f1eb" />
-    <title>Kamal Ennam | Software Engineer | Python, FastAPI &amp; AWS</title>
-    <meta
-      name="description"
-      content="Software Engineer specializing in Python, FastAPI, AWS, MongoDB, and AI-powered applications."
-    />
-    <meta name="author" content="Kamal Ennam" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Kamal Ennam | Software Engineer | Python, FastAPI &amp; AWS" />
-    <meta
-      property="og:description"
-      content="Software Engineer specializing in Python, FastAPI, AWS, MongoDB, and AI-powered applications."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_IN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Kamal Ennam | Software Engineer | Python, FastAPI &amp; AWS" />
-    <meta
-      name="twitter:description"
-      content="Software Engineer specializing in Python, FastAPI, AWS, MongoDB, and AI-powered applications."
-    />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="author" href="https://github.com/Kamalennam" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kamal Ennam",
-        "jobTitle": "Software Engineer",
-        "email": "mailto:ennamkamal123@gmail.com",
-        "telephone": "+91-8340923044",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Hyderabad",
-          "addressRegion": "Telangana",
-          "addressCountry": "IN"
-        },
-        "sameAs": [
-          "https://github.com/Kamalennam",
-          "https://www.linkedin.com/in/ennam-kamal-930a0a231"
-        ],
-        "knowsAbout": [
-          "Python",
-          "FastAPI",
-          "AWS",
-          "MongoDB",
-          "PostgreSQL",
-          "Redis"
-        ]
-      }
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          if (dark) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#101214");
+        } catch (e) {}
+      })();
     </script>
+    <!--seo-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div id="root"></div>
     <noscript>
       <p style="margin: 0; padding: 1rem 1.25rem; font-family: Georgia, serif">
-        Kamal Ennam, Software Engineer. This site needs JavaScript enabled.
+        Kamal Ennam, Backend &amp; Full-Stack Software Engineer. This site needs JavaScript enabled.
         <a href="/Kamal_Ennam_Resume_.pdf">Download the resume</a>.
       </p>
     </noscript>

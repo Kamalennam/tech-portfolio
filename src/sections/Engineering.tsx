@@ -1,8 +1,10 @@
-import { engineeringSteps } from "../data/portfolio";
-import { Section } from "./Section";
-import { SectionHeading } from "./SectionHeading";
+import { engineeringSteps } from "../data";
+import { Section } from "../components/Section";
+import { SectionHeading } from "../components/SectionHeading";
 
 export function Engineering() {
+  if (engineeringSteps.length === 0) return null;
+
   return (
     <Section id="engineering">
       <SectionHeading id="engineering" title="How I build">
@@ -16,11 +18,6 @@ export function Engineering() {
             </p>
             <h3 className="mt-2 font-serif text-xl font-medium text-ink">{step.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-            {index < engineeringSteps.length - 1 ? (
-              <p className="mt-3 text-accent md:hidden" aria-hidden="true">
-                ↓
-              </p>
-            ) : null}
           </li>
         ))}
       </ol>

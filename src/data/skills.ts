@@ -1,0 +1,128 @@
+import type { SkillGroup } from "./types";
+
+/** Categorised skills. No percentages or per-tool years: only what is used. */
+export const skillGroups: readonly SkillGroup[] = [
+  {
+    id: "languages",
+    title: "Programming languages",
+    items: ["Python", "JavaScript", "SQL", "HTML5", "CSS3"],
+  },
+  {
+    id: "backend",
+    title: "Backend engineering",
+    items: [
+      "FastAPI",
+      "REST API Development",
+      "Pydantic",
+      "Authentication and Authorization",
+      "Role-Based Access Control (RBAC)",
+      "Multi-Tenant Application Architecture",
+      "Background Job Processing",
+      "API Integration",
+      "Request Validation",
+      "Rate Limiting",
+      "Server-Side Pagination",
+      "Filtering and Sorting",
+      "Report Generation",
+      "Database Migrations",
+    ],
+  },
+  {
+    id: "frontend",
+    title: "Frontend engineering",
+    items: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Table",
+      "Responsive Web Development",
+      "Component-Based Architecture",
+      "REST API Integration",
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases",
+    items: [
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "SQLAlchemy",
+      "Alembic",
+      "Motor",
+      "Beanie",
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & infrastructure",
+    items: [
+      "AWS EC2",
+      "AWS S3",
+      "AWS CloudFront",
+      "AWS Lambda",
+      "AWS API Gateway",
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Caddy",
+      "Linux",
+      "VPS Hosting",
+      "DNS Configuration",
+      "SSL/TLS Configuration",
+      "Let's Encrypt",
+      "Production Application Deployment",
+    ],
+  },
+  {
+    id: "background",
+    title: "Background processing",
+    items: ["Celery", "Redis", "Asynchronous Processing"],
+  },
+  {
+    id: "tools",
+    title: "Developer tools",
+    items: [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Cursor",
+      "Visual Studio Code",
+      "Postman",
+      "pgAdmin",
+      "Docker Desktop",
+      "Jira",
+    ],
+  },
+  {
+    id: "concepts",
+    title: "Engineering concepts",
+    items: [
+      "Multi-Tenant SaaS Architecture",
+      "RESTful API Design",
+      "Authentication and Session Management",
+      "Database Schema Design",
+      "Data Isolation",
+      "Access Control",
+      "Backend Security",
+      "Software Deployment",
+      "Database Migrations",
+      "System Design Fundamentals",
+      "Software Testing",
+    ],
+  },
+];
+
+/** Shown separately and labelled as learning, never as expertise. */
+export const currentlyExploring = {
+  title: "Currently exploring",
+  note: "Topics I am studying. They are not part of my professional experience yet.",
+  items: [
+    "Advanced PostgreSQL",
+    "Distributed System Design",
+    "Data Structures and Algorithms",
+    "Test-Driven Development",
+    "Flutter",
+  ],
+} as const;

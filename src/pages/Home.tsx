@@ -1,16 +1,19 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { About } from "../components/About";
-import { Contact } from "../components/Contact";
-import { Engineering } from "../components/Engineering";
-import { Experience } from "../components/Experience";
-import { Hero } from "../components/Hero";
-import { Projects } from "../components/Projects";
-import { Resume } from "../components/Resume";
-import { Skills } from "../components/Skills";
-import { site } from "../data/portfolio";
+import { site } from "../data";
 import { scrollToSection } from "../lib/dom";
 import { usePageMeta } from "../lib/usePageMeta";
+import { About } from "../sections/About";
+import { CaseStudies } from "../sections/CaseStudies";
+import { Contact } from "../sections/Contact";
+import { Engineering } from "../sections/Engineering";
+import { Experience } from "../sections/Experience";
+import { Hero } from "../sections/Hero";
+import { Profiles } from "../sections/Profiles";
+import { Projects } from "../sections/Projects";
+import { Skills } from "../sections/Skills";
+import { Videos } from "../sections/Videos";
+import { Writing } from "../sections/Writing";
 
 export function Home() {
   const { hash } = useLocation();
@@ -30,8 +33,11 @@ export function Home() {
       <Experience />
       <Projects />
       <Skills />
+      <CaseStudies />
       <Engineering />
-      <Resume />
+      <Writing />
+      <Videos />
+      <Profiles />
       <Contact />
     </>
   );

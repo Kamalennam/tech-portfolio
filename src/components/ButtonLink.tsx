@@ -11,7 +11,8 @@ type ButtonLinkProps = {
 };
 
 const variants = {
-  primary: "border border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover",
+  primary:
+    "border border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover",
   secondary: "border border-line-strong bg-surface text-ink hover:border-accent",
 } as const;
 
@@ -37,6 +38,7 @@ export function ButtonLink({
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
         {children}
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   }

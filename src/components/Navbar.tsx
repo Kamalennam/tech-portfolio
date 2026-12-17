@@ -1,7 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { navItems, profile } from "../data/portfolio";
+import { profile, resume } from "../data";
 import { prefersReducedMotion, scrollToSection } from "../lib/dom";
+import { resumeHref } from "../lib/content";
+import { navItems } from "../lib/navigation";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const location = useLocation();
@@ -82,14 +85,14 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 border-b bg-paper transition-colors ${
-        scrolled ? "border-line shadow-[0_1px_0_rgba(28,25,23,0.04)]" : "border-transparent"
+        scrolled ? "border-line" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-16 sm:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 2xl:max-w-7xl">
         <Link
           to="/"
-          className="text-sm font-semibold tracking-[0.18em] text-ink"
-          aria-label="Kamal Ennam, home"
+          className="inline-flex min-h-11 items-center text-sm font-semibold tracking-[0.18em] text-ink"
+          aria-label={`${profile.name}, home`}
           onClick={() => {
             setOpen(false);
             if (location.pathname === "/" && location.hash === "") {
@@ -100,40 +103,55 @@ export function Navbar() {
           {profile.brand}
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <Link
-                  to={`/#${item.id}`}
-                  className={`${linkClass(item.id, "text-sm")} px-3`}
-                  aria-current={active === item.id ? "location" : undefined}
-                  onClick={() => onSectionClick(item.id)}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-0.5">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    to={`/#${item.id}`}
+                    className={`${linkClass(item.id, "text-sm")} px-2.5 xl:px-3`}
+                    aria-current={active === item.id ? "location" : undefined}
+                    onClick={() => onSectionClick(item.id)}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden"
-          aria-expanded={open}
-          aria-controls={menuId}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-            {open ? (
-              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
+          {resumeHref ? (
+            <a
+              href={resumeHref}
+              download={resume.fileName}
+              type="application/pdf"
+              className="ml-2 hidden min-h-11 items-center border border-line-strong px-3 text-sm font-semibold text-ink transition-colors hover:border-accent lg:inline-flex"
+            >
+              Resume
+            </a>
+          ) : null}
+
+          <ThemeToggle />
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center text-ink lg:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+              {open ? (
+                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div
@@ -157,6 +175,18 @@ export function Navbar() {
                   </Link>
                 </li>
               ))}
+              {resumeHref ? (
+                <li>
+                  <a
+                    href={resumeHref}
+                    download={resume.fileName}
+                    type="application/pdf"
+                    className="inline-flex min-h-11 w-full items-center px-2 text-base font-semibold text-accent"
+                  >
+                    Download resume
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </nav>
         </div>

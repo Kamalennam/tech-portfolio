@@ -1,0 +1,456 @@
+import type { Project } from "./types";
+
+/**
+ * Add a project by appending an object. The card, project page, sitemap, and
+ * links are all generated from it. Empty fields are hidden automatically.
+ *
+ * Rules for this file:
+ * - Mark unbuilt work as planned. Never present a prototype as a finished product.
+ * - No credentials, tokens, customer data, or private repository contents.
+ * - Client branding and URLs are published only with the client's permission.
+ */
+export const projects: readonly Project[] = [
+  {
+    id: "workmanage",
+    title: "WorkManage",
+    subtitle: "Business Management SaaS",
+    projectType: "Independent Commercial SaaS Product",
+    category: "SaaS Product",
+    role: "Creator & Full-Stack Software Engineer",
+    status: "Production",
+    statusNote: "Live product. Multi-tenant rebuild in development.",
+    summary:
+      "A business management product for expenses, employees, organizational units, financial records, and operational workflows. The live implementation has paying customers, and a PostgreSQL multi-tenant platform is being built as the next version.",
+    description:
+      "WorkManage helps businesses manage expenses, employees, organizational units, financial records, and operational workflows. I created the product and do its full-stack engineering. The existing implementation has paying customers. A PostgreSQL-based multi-tenant platform is being developed as the next version, and the work listed under the rebuild below is not yet serving customers.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "SQLAlchemy",
+      "Alembic",
+      "Docker",
+      "Nginx",
+      "Caddy",
+    ],
+    highlights: [
+      "Live commercial product with paying customers on the existing implementation",
+      "Next version in development: a PostgreSQL multi-tenant platform with tenant-aware access control",
+      "Rebuild includes session authentication, CSRF protection, and Argon2id password hashing",
+      "Rebuild includes Excel and PDF reporting and server-side pagination, search, and sorting",
+    ],
+    featureGroups: [
+      {
+        title: "Existing product",
+        state: "live",
+        note: "Customer-facing today, with paying customers.",
+        items: [
+          "Expense management",
+          "Employee management",
+          "Organizational units",
+          "Financial records",
+          "Operational workflows",
+        ],
+      },
+      {
+        title: "Multi-tenant rebuild",
+        state: "in-development",
+        note: "Implemented in the next-version platform, which is still in development.",
+        items: [
+          "Company and organizational unit management",
+          "Tenant-aware membership and access control",
+          "Platform administrator, company administrator, manager, and employee roles",
+          "Session-based authentication",
+          "CSRF protection",
+          "Argon2id password hashing",
+          "Email invitations and verification",
+          "Password reset workflows",
+          "Server-side pagination, searching, sorting, and filtering",
+          "Expense submission and approval workflows",
+          "Excel and PDF reporting",
+          "Docker-based application infrastructure",
+        ],
+      },
+    ],
+    liveUrl: "https://workmanage.in",
+    // demoVideoUrl: "",   // Loom walkthrough, add when recorded
+    // caseStudyUrl: "",   // technical case study, add when written
+    sourceNote: "Source code is private.",
+    featured: true,
+    order: 1,
+    visible: true,
+  },
+  {
+    id: "education-management",
+    title: "EduTrackio",
+    subtitle: "Education Management Platform",
+    projectType: "Professional Project at BMDPE Technologies",
+    category: "Business Application",
+    role: "Software Engineer (Backend)",
+    status: "Production",
+    summary:
+      "School platform for parents, staff, and admins, covering fees, academic records, role-based access, and notifications.",
+    description:
+      "EduTrackio is the API for a school platform used by parents, staff, and admins. It runs on FastAPI and MongoDB on AWS Lambda, and covers fees, academic records, access control, and notifications.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "AWS",
+      "AWS Lambda",
+      "EventBridge",
+      "Docker",
+      "ECR",
+      "GitHub Actions",
+      "Firebase",
+      "JWT",
+    ],
+    highlights: [
+      "RBAC with JWT authentication and token refresh",
+      "Fee collection, academic records, and a payment gateway",
+      "Firebase notifications for dues, announcements, and alerts",
+      "MongoDB query optimization and AWS deployment",
+    ],
+    problem:
+      "A school has to collect fees, keep academic records, and reach parents, staff, and admins without giving every user the same access.",
+    solution:
+      "One FastAPI service scopes each role in middleware and stores records in MongoDB. Payments and Firebase notifications sit on that same API.",
+    features: [
+      "Parent, Staff, and Admin roles with middleware-enforced RBAC",
+      "JWT authentication and token refresh",
+      "Fee collection and academic records",
+      "Payment gateway integration for school-fee collection",
+      "Firebase Cloud Messaging for fee reminders, announcements, and academic alerts",
+      "Docker images in ECR, GitHub Actions releases, and EventBridge for scheduled work",
+    ],
+    architecture: [
+      "Parents, staff, and admins sign in. Middleware checks the JWT and the role.",
+      "FastAPI on AWS Lambda reads and writes MongoDB for fees, records, and accounts.",
+      "Fee payments go out through the payment gateway.",
+      "Firebase Cloud Messaging sends dues, announcements, and academic alerts.",
+      "Images are built with Docker, stored in ECR, and released with GitHub Actions. EventBridge covers scheduled work.",
+    ],
+    decisions: [
+      "Role checks live in middleware, with refresh tokens, so access rules are not copied into every handler.",
+      "Student-record queries use compound indexes and projections instead of loading full documents.",
+      "Lambda hosts the API. Docker, ECR, and GitHub Actions are the release path.",
+      "Push notifications go through Firebase so reminders are not tied to the request cycle.",
+    ],
+    engineeringChallenges: [
+      "Parent, Staff, and Admin rules had to stay consistent across every API used by those roles.",
+      "Student-record reads had to be optimized, using compound indexes and projection filters.",
+    ],
+    // outcomes: [], // add only results that can be verified and shared publicly
+    sourceNote: "Employer-owned product. Source code is private.",
+    featured: true,
+    order: 2,
+    visible: true,
+  },
+  {
+    id: "food-delivery",
+    title: "Theez",
+    subtitle: "Multi-App Food Delivery Platform",
+    projectType: "Professional Project at BMDPE Technologies",
+    category: "Business Application",
+    role: "Software Engineer (Backend)",
+    status: "Production",
+    summary:
+      "Shared FastAPI backend for customer, vendor, and delivery flows, with Redis, Celery, payments, and the AWS release path.",
+    description:
+      "Theez is one FastAPI backend for customers, vendors, and delivery partners. Redis, Celery, S3, and the EC2 and ECS services carry the production load.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "AWS",
+      "EC2",
+      "ECS",
+      "Redis",
+      "Celery",
+      "S3",
+      "Firebase",
+      "JWT",
+      "CI/CD",
+    ],
+    highlights: [
+      "One API for customer, vendor, and delivery order flows",
+      "FastAPI microservices with Redis caching and Celery",
+      "Payment integration, S3 media, and JWT across the apps",
+      "CI/CD with zero-downtime weekly releases",
+    ],
+    problem:
+      "Food delivery needs the customer, the restaurant, and the driver to share one order without three backends falling out of sync.",
+    solution:
+      "A shared FastAPI API owns the order rules for every client. Caching, background jobs, payments, and media sit beside that API, and releases go out without downtime.",
+    features: [
+      "Shared FastAPI backend for customer, vendor, and delivery flows",
+      "Microservices on EC2 and ECS",
+      "Redis caching on high-traffic endpoints",
+      "Celery for order-tracking notifications and background jobs",
+      "Payment integration with idempotent requests and retry logic",
+      "Restaurant and menu images on S3",
+      "JWT authentication with token refresh for every client of the API",
+      "CI/CD for zero-downtime weekly releases",
+    ],
+    architecture: [
+      "Customer, vendor, and delivery clients call one FastAPI API.",
+      "Services run on EC2 and ECS, with circuit breakers and graceful degradation.",
+      "Redis caches high-traffic reads. Celery handles notifications and other background work.",
+      "Payments use idempotent requests and retries.",
+      "Menu and restaurant images are stored on S3.",
+      "CI/CD builds, tests, and deploys. Weekly releases ship without downtime.",
+    ],
+    decisions: [
+      "One backend owns the order rules for every app.",
+      "Redis sits in front of hot endpoints. Celery takes work that can finish after the response.",
+      "Circuit breakers and graceful degradation wrap the services on EC2 and ECS.",
+      "Payment requests are idempotent so a retry does not create a second charge.",
+      "The pipeline is built so a weekly release does not take the apps down.",
+    ],
+    engineeringChallenges: [
+      "Three clients had to share authentication, payments, and notifications without drifting apart under peak order traffic.",
+      "High-traffic reads were reaching MongoDB directly until Redis sat in front of those endpoints.",
+    ],
+    // outcomes: [], // add only results that can be verified and shared publicly
+    sourceNote: "Employer-owned product. Source code is private.",
+    featured: true,
+    order: 3,
+    visible: true,
+  },
+  {
+    id: "business-finance-employee-management",
+    title: "Business Finance & Employee Management",
+    subtitle: "Production business application for a confidential client",
+    projectType: "Production Business Application, Confidential Client",
+    category: "Business Application",
+    role: "Full-Stack Software Engineer",
+    status: "Production",
+    summary:
+      "A production application supporting employee operations, expense management, financial tracking, and administrative workflows for a real-world business.",
+    description:
+      "A production business management application developed to support employee operations, expense management, financial tracking, and administrative workflows for a real-world business. The client is confidential, so the name, live URL, and business data are not published.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Docker",
+      "Nginx",
+    ],
+    highlights: [
+      "Separate administrator and employee portals with role-based access control",
+      "Employee onboarding and approval workflows",
+      "Expense, bill, salary, and advance tracking with monthly and annual reports",
+    ],
+    features: [
+      "Administrator and employee portals",
+      "Employee onboarding and approval workflows",
+      "Expense and bill management",
+      "Daily worksheets",
+      "Salary and advance tracking",
+      "Food expense tracking",
+      "B2B and B2C income records",
+      "Monthly and annual reporting",
+      "Role-based access control",
+      "Secure password reset",
+      "Production deployment",
+    ],
+    technicalContributions: [
+      "REST API architecture",
+      "MongoDB data modeling",
+      "Business logic implementation",
+      "Authentication and authorization",
+      "Responsive frontend components",
+      "Operational reporting",
+      "Application deployment and maintenance",
+    ],
+    sourceNote:
+      "Confidential client work. The client name, live URL, and business data are not published. A demo using fictional data will be added.",
+    featured: true,
+    order: 4,
+    visible: true,
+  },
+  {
+    id: "whatsapp-campaign-platform",
+    title: "WhatsApp Campaign Management Platform",
+    subtitle: "Multi-tenant messaging SaaS",
+    projectType: "Independent SaaS Product",
+    category: "SaaS Product",
+    role: "Backend & Full-Stack Software Engineer",
+    status: "In Development",
+    summary:
+      "A campaign management platform designed around the WhatsApp Business API, focused on business messaging, campaign workflows, and multi-tenant architecture.",
+    description:
+      "A WhatsApp campaign management platform designed around the WhatsApp Business API ecosystem, with a focus on business messaging, campaign workflows, and multi-tenant architecture. It is under development; the capabilities listed as planned below are not built yet.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "React",
+      "Docker",
+      "Nginx",
+      "Meta WhatsApp Business API",
+    ],
+    highlights: [
+      "Multi-tenant architecture on PostgreSQL",
+      "Messaging API integration with background processing on Redis",
+      "Campaign management workflows",
+    ],
+    engineeringAreas: [
+      "REST API development",
+      "Database architecture",
+      "Campaign management",
+      "Messaging API integration",
+      "Background processing",
+      "Multi-tenant architecture",
+      "Production deployment",
+    ],
+    featureGroups: [
+      {
+        title: "Planned",
+        state: "planned",
+        note: "Not implemented yet.",
+        items: ["Wallet credits", "Automated onboarding", "Meta Embedded Signup"],
+      },
+    ],
+    sourceNote: "Source code is private.",
+    featured: true,
+    order: 5,
+    visible: true,
+  },
+  {
+    id: "ai-job-agent",
+    title: "AI Job Agent",
+    subtitle: "AI-Powered Job Discovery Platform",
+    projectType: "Independent Engineering Project (Prototype)",
+    category: "AI & Data",
+    status: "Prototype",
+    statusNote: "Working prototype. Not a production platform.",
+    summary:
+      "A prototype that parses resumes, retrieves job listings, and matches candidates with relevant openings.",
+    description:
+      "AI Job Agent turns an uploaded resume into structured skills and compares that profile with jobs collected from Greenhouse. Authentication, upload, parsing, deletion, job collection, and matching are implemented. Embedding and LLM scoring are planned for the next phase, and Ollama has been evaluated for it. This is a prototype, not a finished product.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "MongoDB",
+      "Beanie",
+      "JWT",
+      "Celery",
+      "Redis",
+      "Greenhouse API",
+      "PyMuPDF",
+      "pdfplumber",
+      "Docker",
+      "Ollama (evaluated)",
+    ],
+    highlights: [
+      "Resume upload and PDF parsing with PyMuPDF and pdfplumber",
+      "Job retrieval through the Greenhouse API",
+      "Explainable, resume-specific matching on a FastAPI service",
+    ],
+    problem:
+      "A job search leaves resumes in one pile and openings in another. The useful step is reading the resume into structured skills and lining those skills up with jobs that were actually retrieved.",
+    solution:
+      "The API accepts a PDF resume, parses it, stores the metadata, and matches that profile to jobs collected from the Greenhouse API.",
+    featureGroups: [
+      {
+        title: "Implemented",
+        state: "implemented",
+        items: [
+          "JWT authentication, plus resume upload, parsing, and deletion",
+          "PDF parsing with PyMuPDF, and pdfplumber as a fallback",
+          "Structured candidate skills and resume metadata in MongoDB",
+          "Job retrieval from the Greenhouse API",
+          "Resume-specific matching on skills, role, experience, and projects",
+        ],
+      },
+      {
+        title: "Planned",
+        state: "planned",
+        note: "Not implemented yet.",
+        items: ["Embedding-based matching", "LLM scoring"],
+      },
+    ],
+    architecture: [
+      "The user signs in. The API issues a JWT.",
+      "A resume PDF is uploaded and stored.",
+      "A Celery worker parses it with PyMuPDF, falls back to pdfplumber, and writes structured skills and metadata to MongoDB through Beanie.",
+      "Jobs are collected from the Greenhouse API.",
+      "A deterministic score compares the resume with those jobs and the API returns the match.",
+    ],
+    decisions: [
+      "FastAPI and Pydantic define the API contract.",
+      "Beanie holds the async MongoDB models.",
+      "Celery and Redis keep parsing and job collection off the request path. Worker queues cover resume, scraping, and matching.",
+      "PyMuPDF is the primary parser. pdfplumber is the fallback.",
+      "The current match score is deterministic so a result can be explained. Embedding and LLM scoring come after this phase.",
+    ],
+    engineeringChallenges: [
+      "Resume PDFs are inconsistent, so parsing cannot depend on a single library.",
+      "A match has to stay explainable. The current score is built from skills, role, experience, and projects rather than an opaque model.",
+    ],
+    githubUrl: "https://github.com/Kamalennam/ai-job-agent",
+    featured: true,
+    order: 6,
+    visible: true,
+  },
+  {
+    id: "it-services-website",
+    title: "IT Services Business Website",
+    subtitle: "Responsive marketing site with contact workflow",
+    projectType: "Business Website Project",
+    category: "Web Development",
+    status: "Completed",
+    summary:
+      "A professional IT services website with responsive page layouts, service information, contact workflows, and production hosting configuration.",
+    description:
+      "A professional IT services website featuring responsive page layouts, service information, contact workflows, and production hosting configuration. Client branding and the public link are withheld until publication is authorized.",
+    technologies: ["EmailJS", "Nginx", "SSL/TLS"],
+    engineeringAreas: [
+      "Responsive web development",
+      "Website deployment",
+      "Domain configuration",
+      "Nginx configuration",
+      "SSL/TLS",
+      "EmailJS integration",
+      "Contact enquiry workflows",
+    ],
+    // liveUrl: "", // publish only once the client authorizes branding and the link
+    featured: false,
+    order: 7,
+    visible: true,
+  },
+  {
+    id: "graph-data-visualization",
+    title: "Graph Data Visualization",
+    subtitle: "Relationship exploration project",
+    projectType: "Technical Engineering Project",
+    category: "Data Visualization",
+    status: "Completed",
+    summary:
+      "A technical project exploring graph-based data relationships, multi-hop connections, and interactive relationship visualization.",
+    description:
+      "A technical project exploring graph-based data relationships, multi-hop connections, and interactive relationship visualization.",
+    technologies: ["AWS EC2", "AWS S3", "AWS CloudFront", "Nginx"],
+    engineeringAreas: [
+      "Graph data modeling",
+      "Backend API integration",
+      "Relationship traversal",
+      "Interactive data visualization",
+    ],
+    featured: false,
+    order: 8,
+    // Hidden: only publish if the source and assignment materials may be shown publicly.
+    // Never publish confidential hiring assessment materials.
+    visible: false,
+  },
+];

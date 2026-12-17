@@ -11,6 +11,24 @@
   --color-line-strong: #cfc8ba;
   --color-accent: #1e3a8a;
   --color-accent-hover: #172e6e;
+  --color-on-accent: #ffffff;
+  --color-selection: #d9e2f5;
+}
+
+/* Dark theme: same tokens, different values. Contrast on --color-paper is
+   above 7:1 for ink and muted, and above 8:1 for accent. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #101214;
+  --color-surface: #181b1e;
+  --color-ink: #ecebe6;
+  --color-muted: #a9a69e;
+  --color-line: #272b2f;
+  --color-line-strong: #3b4248;
+  --color-accent: #93b4ff;
+  --color-accent-hover: #bcd1ff;
+  --color-on-accent: #0b1220;
+  --color-selection: #2a3a63;
 }
 
 @layer base {
@@ -31,7 +49,7 @@
   }
 
   ::selection {
-    background: #d9e2f5;
+    background: var(--color-selection);
     color: var(--color-ink);
   }
 
@@ -74,10 +92,67 @@
   }
 }
 
+/* Hero typewriter. Characters stay in the layout and are only made transparent, so
+   nothing reflows while the name is typed. */
+.tw-char {
+  position: relative;
+}
+
+.tw-char[data-shown="false"] {
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tw-char {
+    transition: color 0.12s ease-out;
+  }
+}
+
+.tw-char[data-caret]::after {
+  content: "";
+  position: absolute;
+  top: 0.14em;
+  height: 0.84em;
+  width: max(2px, 0.045em);
+  background: var(--color-accent);
+  pointer-events: none;
+  animation: tw-blink 1s steps(1, end) infinite;
+}
+
+.tw-char[data-caret="after"]::after {
+  left: 100%;
+  margin-left: 0.04em;
+}
+
+.tw-char[data-caret="before"]::after {
+  left: 0;
+  margin-left: -0.06em;
+}
+
+.tw-char[data-caret-hidden]::after {
+  animation: tw-caret-out 0.3s ease-out forwards;
+}
+
+@keyframes tw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes tw-caret-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 .card-hover {
   border: 1px solid var(--color-line);
   background: var(--color-surface);
-  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -91,7 +166,7 @@
   .card-hover:hover {
     transform: translateY(-2px);
     border-color: var(--color-line-strong);
-    box-shadow: 0 10px 28px rgba(28, 25, 23, 0.06);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.08);
   }
 }
 
